@@ -66,6 +66,28 @@ body{
     font-weight:700;
 }
 
+.hero-logo-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-logo{
+    width:275px;
+    max-width:90%;
+    height:auto;
+    margin-bottom:25px;
+
+    filter:
+        drop-shadow(0 10px 20px rgba(0,0,0,.35));
+}
+
+.hero-logo:hover{
+    transform:scale(1.03);
+    transition:.25s ease;
+}
+    
 .hero h1{
     font-family:'Oswald',sans-serif;
     font-size:3rem;
@@ -190,15 +212,20 @@ body{
 <header class="hero">
 <div class="container">
 
-<div class="brand">
-<div class="logo">P</div>
+<div class="hero-logo-container">
 
-<div>
-<h1>Nashville Predators Fan & Business Insights</h1>
-<p>
-A data storytelling dashboard exploring franchise success,
-fan engagement, digital reach, and current player performance.
-</p>
+    <img
+        src="nashville-predators-4-logo-png-transparent.png"
+        alt="Nashville Predators Logo"
+        class="hero-logo">
+
+    <h1>Nashville Predators Fan & Business Insights</h1>
+
+    <p>
+        A data storytelling dashboard exploring franchise success,
+        fan engagement, digital reach, and current player performance.
+    </p>
+
 </div>
 </div>
 
@@ -248,8 +275,8 @@ fan engagement, digital reach, and current player performance.
 </div>
 
 <div class="card">
-<div class="kpi">524K+</div>
-<div class="kpi-label">Digital Community</div>
+<div class="kpi">687K+</div>
+<div class="kpi-label">Social Followers</div>
 </div>
 
 </div>
@@ -278,28 +305,37 @@ between on-ice success and fan engagement.
 
 <div class="kpi-grid">
 
-<div class="card">
-<div class="kpi">524K</div>
-<div class="kpi-label">Instagram Followers</div>
-</div>
+    <div class="card">
+        <div class="kpi">524K</div>
+        <div class="kpi-label">Instagram Followers</div>
+    </div>
 
-<div class="card">
-<div class="kpi">3.88%</div>
-<div class="kpi-label">Instagram Engagement</div>
-</div>
+    <div class="card">
+        <div class="kpi">3.88%</div>
+        <div class="kpi-label">Instagram Engagement</div>
+    </div>
 
-<div class="card">
-<div class="kpi">7.8K</div>
-<div class="kpi-label">YouTube Subscribers</div>
-</div>
+    <div class="card">
+        <div class="kpi">154.9K</div>
+        <div class="kpi-label">TikTok Followers</div>
+    </div>
 
-<div class="card">
-<div class="kpi">289K</div>
-<div class="kpi-label">YouTube Views</div>
-</div>
+    <div class="card">
+        <div class="kpi">2.5M</div>
+        <div class="kpi-label">TikTok Likes</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi">7.8K</div>
+        <div class="kpi-label">YouTube Subscribers</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi">289K</div>
+        <div class="kpi-label">YouTube Views</div>
+    </div>
 
 </div>
-
 <br>
 
 <div class="chart-card">
@@ -500,18 +536,58 @@ chartTheme('Attendance by Season')
 
 Plotly.newPlot(
 'socialChart',
-[{
-x:['Instagram','YouTube'],
-y:[524000,7790],
-type:'bar',
-marker:{
-color:[
-'#FFB81C',
-'#8A8D8F'
-]
+[
+{
+    name:'Audience Size',
+    x:[
+        'Instagram',
+        'TikTok',
+        'YouTube'
+    ],
+    y:[
+        524000,
+        154900,
+        7790
+    ],
+    type:'bar',
+    marker:{
+        color:'#FFB81C'
+    }
+},
+{
+    name:'Engagement',
+    x:[
+        'Instagram',
+        'TikTok',
+        'YouTube'
+    ],
+    y:[
+        5650000,
+        2500000,
+        289000
+    ],
+    type:'bar',
+    marker:{
+        color:'#5E86C5'
+    }
 }
-}],
-chartTheme('Digital Audience Reach')
+],
+{
+    title:'Digital Fan Ecosystem',
+    barmode:'group',
+
+    paper_bgcolor:'rgba(0,0,0,0)',
+    plot_bgcolor:'rgba(0,0,0,0)',
+
+    font:{
+        color:'white'
+    },
+
+    legend:{
+        orientation:'h',
+        y:-0.15
+    }
+}
 );
 
 Plotly.newPlot(
