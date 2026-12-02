@@ -11,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
     --preds-gold:#FFB81C;
     --preds-navy:#041E42;
     --preds-dark:#021227;
     --preds-silver:#8A8D8F;
     --card:#0d2d59;
-    --white:#ffffff;
 }
 
 *{
@@ -27,26 +27,24 @@
 }
 
 body{
+    font-family:'Inter',sans-serif;
     background:linear-gradient(180deg,var(--preds-dark),var(--preds-navy));
     color:white;
-    font-family:'Inter',sans-serif;
+}
+
+.container{
+    width:min(1400px,95%);
+    margin:auto;
 }
 
 .hero{
     padding:60px 40px;
-    position:relative;
-    overflow:hidden;
-}
-
-.hero::before{
-    content:'';
-    position:absolute;
-    right:-100px;
-    top:-50px;
-    width:350px;
-    height:350px;
-    border-radius:50%;
-    background:rgba(255,184,28,.08);
+    background:
+        linear-gradient(
+            135deg,
+            var(--preds-dark),
+            var(--preds-navy)
+        );
 }
 
 .brand{
@@ -63,35 +61,42 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:42px;
     color:var(--preds-navy);
+    font-size:42px;
     font-weight:700;
 }
 
 .hero h1{
     font-family:'Oswald',sans-serif;
-    text-transform:uppercase;
-    letter-spacing:1px;
     font-size:3rem;
+    text-transform:uppercase;
 }
 
 .hero p{
-    color:#d9d9d9;
-    margin-top:8px;
+    margin-top:10px;
+    color:#d8d8d8;
     max-width:800px;
     line-height:1.6;
 }
 
-.container{
-    width:min(1400px,95%);
-    margin:auto;
-}
-
 .section-title{
     font-family:'Oswald',sans-serif;
-    font-size:2rem;
-    margin:35px 0 20px;
     color:var(--preds-gold);
+    margin:40px 0 20px;
+    font-size:2rem;
+}
+
+.filter-bar{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    padding:20px 0;
+}
+
+.filter-bar select{
+    padding:10px 15px;
+    border-radius:10px;
+    border:none;
 }
 
 .kpi-grid{
@@ -102,20 +107,30 @@ body{
 
 .card{
     background:rgba(255,255,255,.05);
-    backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.08);
     border-radius:18px;
     padding:24px;
+    border:1px solid rgba(255,255,255,.08);
 }
 
 .kpi{
-    font-size:2.5rem;
-    font-weight:700;
     color:var(--preds-gold);
+    font-size:2.5rem;
+    font-weight:bold;
 }
 
 .kpi-label{
+    margin-top:8px;
     color:#ddd;
+}
+
+.chart-card{
+    background:rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:20px;
+}
+
+.chart{
+    height:420px;
 }
 
 .chart-row{
@@ -124,22 +139,12 @@ body{
     gap:20px;
 }
 
-.chart-card{
-    background:rgba(255,255,255,.04);
-    border-radius:18px;
-    padding:16px;
-}
-
-.chart{
-    height:420px;
-}
-
 .insight{
-    background:rgba(255,184,28,.12);
+    margin-top:20px;
     border-left:5px solid var(--preds-gold);
-    padding:18px;
+    background:rgba(255,184,28,.1);
+    padding:20px;
     border-radius:12px;
-    margin-top:15px;
 }
 
 .leader-table{
@@ -148,8 +153,8 @@ body{
 }
 
 .leader-table th{
-    text-align:left;
     color:var(--preds-gold);
+    text-align:left;
     padding:12px;
 }
 
@@ -160,12 +165,13 @@ body{
 
 .footer{
     margin-top:50px;
-    padding:35px;
     text-align:center;
+    padding:25px;
     background:#011021;
 }
 
 @media(max-width:900px){
+
     .chart-row{
         grid-template-columns:1fr;
     }
@@ -173,72 +179,144 @@ body{
     .hero h1{
         font-size:2rem;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header class="hero">
-    <div class="container">
+<div class="container">
 
-        <div class="brand">
-            <div class="logo">P</div>
+<div class="brand">
+<div class="logo">P</div>
 
-            <div>
-                <h1>Nashville Predators Fan & Business Insights</h1>
-                <p>
-                    Analytics project exploring franchise performance,
-                    fan engagement trends, and current player leaders.
-                </p>
-            </div>
-        </div>
+<div>
+<h1>Nashville Predators Fan & Business Insights</h1>
+<p>
+A data storytelling dashboard exploring franchise success,
+fan engagement, digital reach, and current player performance.
+</p>
+</div>
+</div>
 
-    </div>
+</div>
 </header>
 
 <div class="container">
 
+<div class="filter-bar">
+
+<label>Season:</label>
+
+<select id="seasonFilter">
+<option value="all">All Seasons</option>
+<option value="2016-17">2016-17</option>
+<option value="2017-18">2017-18</option>
+<option value="2018-19">2018-19</option>
+<option value="2023-24">2023-24</option>
+</select>
+
+</div>
+
 <section>
-    <h2 class="section-title">Executive Summary</h2>
 
-    <div class="kpi-grid">
+<h2 class="section-title">Executive Summary</h2>
 
-        <div class="card">
-            <div class="kpi">28</div>
-            <div class="kpi-label">Franchise Seasons</div>
-        </div>
+<div class="kpi-grid">
 
-        <div class="card">
-            <div class="kpi">16</div>
-            <div class="kpi-label">Playoff Appearances</div>
-        </div>
+<div class="card">
+<div class="kpi">28</div>
+<div class="kpi-label">Franchise Seasons</div>
+</div>
 
-        <div class="card">
-            <div class="kpi">117</div>
-            <div class="kpi-label">Best Season Points</div>
-        </div>
+<div class="card">
+<div class="kpi">16</div>
+<div class="kpi-label">Playoff Appearances</div>
+</div>
 
-        <div class="card">
-            <div class="kpi">17,446</div>
-            <div class="kpi-label">Peak Attendance</div>
-        </div>
+<div class="card">
+<div class="kpi">117</div>
+<div class="kpi-label">Best Season Points</div>
+</div>
 
-    </div>
+<div class="card">
+<div class="kpi">17,446</div>
+<div class="kpi-label">Peak Attendance</div>
+</div>
+
+<div class="card">
+<div class="kpi">524K+</div>
+<div class="kpi-label">Digital Community</div>
+</div>
+
+</div>
+
 </section>
 
 <section>
-    <h2 class="section-title">Attendance & Fan Engagement</h2>
 
-    <div class="chart-card">
-        <div id="attendanceChart" class="chart"></div>
-    </div>
+<h2 class="section-title">Attendance & Fan Engagement</h2>
 
-    <div class="insight">
-        Attendance generally increased during the most competitive periods
-        of franchise history. Fan engagement remained strongest during years
-        with sustained playoff contention and strong regular-season performance.
-    </div>
+<div class="chart-card">
+<div id="attendanceChart" class="chart"></div>
+</div>
+
+<div class="insight">
+Strong attendance growth aligned with the franchise's most
+successful competitive periods, highlighting the connection
+between on-ice success and fan engagement.
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Digital Fan Engagement</h2>
+
+<div class="kpi-grid">
+
+<div class="card">
+<div class="kpi">524K</div>
+<div class="kpi-label">Instagram Followers</div>
+</div>
+
+<div class="card">
+<div class="kpi">3.88%</div>
+<div class="kpi-label">Instagram Engagement</div>
+</div>
+
+<div class="card">
+<div class="kpi">7.8K</div>
+<div class="kpi-label">YouTube Subscribers</div>
+</div>
+
+<div class="card">
+<div class="kpi">289K</div>
+<div class="kpi-label">YouTube Views</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="chart-card">
+<div id="socialChart" class="chart"></div>
+</div>
+
+<div class="insight">
+
+<h3>Business Insight</h3>
+
+<p>
+The Predators demonstrate strong fan engagement both in-arena
+and across social platforms. Digital channels provide ongoing
+opportunities to maintain fan relationships beyond game days.
+</p>
+
+</div>
 
 </section>
 
@@ -248,13 +326,13 @@ body{
 
 <div class="chart-row">
 
-    <div class="chart-card">
-        <div id="pointsChart" class="chart"></div>
-    </div>
+<div class="chart-card">
+<div id="pointsChart" class="chart"></div>
+</div>
 
-    <div class="chart-card">
-        <div id="winChart" class="chart"></div>
-    </div>
+<div class="chart-card">
+<div id="winChart" class="chart"></div>
+</div>
 
 </div>
 
@@ -266,46 +344,52 @@ body{
 
 <div class="chart-row">
 
-    <div class="card">
-        <h3 style="margin-bottom:20px;color:var(--preds-gold)">
-            Current Scoring Leaders
-        </h3>
+<div class="card">
 
-        <table class="leader-table">
+<h3 style="color:#FFB81C;margin-bottom:15px;">
+Current Scoring Leaders
+</h3>
 
-            <thead>
-            <tr>
-                <th>Player</th>
-                <th>Points</th>
-            </tr>
-            </thead>
+<table class="leader-table">
 
-            <tbody>
-            <tr>
-                <td>Filip Forsberg</td>
-                <td>29</td>
-            </tr>
-            <tr>
-                <td>Steven Stamkos</td>
-                <td>27</td>
-            </tr>
-            <tr>
-                <td>Roman Josi</td>
-                <td>26</td>
-            </tr>
-            <tr>
-                <td>Ryan O'Reilly</td>
-                <td>25</td>
-            </tr>
-            </tbody>
+<thead>
+<tr>
+<th>Player</th>
+<th>Points</th>
+</tr>
+</thead>
 
-        </table>
+<tbody>
 
-    </div>
+<tr>
+<td>Filip Forsberg</td>
+<td>29</td>
+</tr>
 
-    <div class="chart-card">
-        <div id="playerChart" class="chart"></div>
-    </div>
+<tr>
+<td>Steven Stamkos</td>
+<td>27</td>
+</tr>
+
+<tr>
+<td>Roman Josi</td>
+<td>26</td>
+</tr>
+
+<tr>
+<td>Ryan O'Reilly</td>
+<td>25</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="chart-card">
+<div id="playerChart" class="chart"></div>
+</div>
 
 </div>
 
@@ -317,18 +401,14 @@ body{
 
 <div class="card">
 
-<p style="line-height:1.9">
+<p style="line-height:1.9;">
 
-This dashboard was created as a data storytelling project using publicly
-available Nashville Predators and NHL statistics. The goal was to
-demonstrate data visualization, dashboard design, business insight generation,
-and communicating information to non-technical audiences.
+This dashboard was created as a data storytelling project
+using publicly available hockey and social media analytics data.
 
-<br><br>
-
-The project brings together franchise history, fan engagement,
-team performance, and current roster analytics into a single executive-style
-dashboard designed for quick exploration and discussion.
+The objective was to demonstrate skills in dashboard design,
+data visualization, business analytics, and communicating
+insights to non-technical audiences.
 
 </p>
 
@@ -339,125 +419,130 @@ dashboard designed for quick exploration and discussion.
 </div>
 
 <footer class="footer">
-
-<p>
-Created for informational interview and analytics portfolio purposes.
-</p>
-
+Predators Analytics Showcase Dashboard
 </footer>
 
 <script>
 
+const seasonData = {
+
+"2016-17":{
+attendance:17160,
+points:94,
+winPct:57
+},
+
+"2017-18":{
+attendance:17307,
+points:117,
+winPct:71
+},
+
+"2018-19":{
+attendance:17446,
+points:100,
+winPct:61
+},
+
+"2023-24":{
+attendance:17200,
+points:99,
+winPct:60
+}
+
+};
+
+function chartTheme(title){
+
+return {
+
+title:title,
+
+paper_bgcolor:'rgba(0,0,0,0)',
+
+plot_bgcolor:'rgba(0,0,0,0)',
+
+font:{
+color:'white'
+}
+
+};
+
+}
+
 const attendanceYears = [
-1999,2002,2005,2008,2011,2014,2017,2018,2019
+'2016-17',
+'2017-18',
+'2018-19',
+'2023-24'
 ];
 
 const attendanceValues = [
-16194,
-14788,
-14428,
-14910,
-16142,
-16600,
 17160,
 17307,
-17446
+17446,
+17200
 ];
 
 Plotly.newPlot(
 'attendanceChart',
-[
-{
+[{
 x:attendanceYears,
 y:attendanceValues,
 mode:'lines+markers',
 line:{
 color:'#FFB81C',
 width:4
-},
-marker:{
-size:10
 }
-}
-],
-{
-title:'Attendance Growth Over Time',
-paper_bgcolor:'rgba(0,0,0,0)',
-plot_bgcolor:'rgba(0,0,0,0)',
-font:{color:'white'}
-}
+}],
+chartTheme('Attendance by Season')
 );
 
-const seasons = [
-2004,
-2006,
-2007,
-2010,
-2012,
-2015,
-2017,
-2018,
-2019,
-2024
-];
-
-const points = [
-91,
-106,
-110,
-100,
-104,
-104,
-94,
-117,
-100,
-99
-];
+Plotly.newPlot(
+'socialChart',
+[{
+x:['Instagram','YouTube'],
+y:[524000,7790],
+type:'bar',
+marker:{
+color:[
+'#FFB81C',
+'#8A8D8F'
+]
+}
+}],
+chartTheme('Digital Audience Reach')
+);
 
 Plotly.newPlot(
 'pointsChart',
-[
-{
-x:seasons,
-y:points,
+[{
+x:['2016-17','2017-18','2018-19','2023-24'],
+y:[94,117,100,99],
 type:'bar',
 marker:{
 color:'#FFB81C'
 }
-}
-],
-{
-title:'Notable Season Point Totals',
-paper_bgcolor:'rgba(0,0,0,0)',
-plot_bgcolor:'rgba(0,0,0,0)',
-font:{color:'white'}
-}
+}],
+chartTheme('Season Point Totals')
 );
 
 Plotly.newPlot(
 'winChart',
-[
-{
-x:['Early Years','Contender Era','Recent Era'],
-y:[45,71,60],
+[{
+x:['2016-17','2017-18','2018-19','2023-24'],
+y:[57,71,61,60],
 type:'bar',
 marker:{
-color:['#8A8D8F','#FFB81C','#5e86c5']
+color:'#5E86C5'
 }
-}
-],
-{
-title:'Approximate Win Percentage by Era',
-paper_bgcolor:'rgba(0,0,0,0)',
-plot_bgcolor:'rgba(0,0,0,0)',
-font:{color:'white'}
-}
+}],
+chartTheme('Win Percentage')
 );
 
 Plotly.newPlot(
 'playerChart',
-[
-{
+[{
 x:[
 'Forsberg',
 'Stamkos',
@@ -474,15 +559,78 @@ type:'bar',
 marker:{
 color:'#FFB81C'
 }
-}
-],
-{
-title:'Current Team Points Leaders',
-paper_bgcolor:'rgba(0,0,0,0)',
-plot_bgcolor:'rgba(0,0,0,0)',
-font:{color:'white'}
-}
+}],
+chartTheme('Current Team Points Leaders')
 );
+
+document
+.getElementById('seasonFilter')
+.addEventListener('change', function(){
+
+const season = this.value;
+
+if(season === 'all'){
+
+Plotly.react(
+'attendanceChart',
+[{
+x:attendanceYears,
+y:attendanceValues,
+mode:'lines+markers',
+line:{
+color:'#FFB81C',
+width:4
+}
+}],
+chartTheme('Attendance by Season')
+);
+
+return;
+}
+
+const selected =
+seasonData[season];
+
+Plotly.react(
+'attendanceChart',
+[{
+x:[season],
+y:[selected.attendance],
+type:'bar',
+marker:{
+color:'#FFB81C'
+}
+}],
+chartTheme(`Attendance - ${season}`)
+);
+
+Plotly.react(
+'pointsChart',
+[{
+x:[season],
+y:[selected.points],
+type:'bar',
+marker:{
+color:'#FFB81C'
+}
+}],
+chartTheme(`Points - ${season}`)
+);
+
+Plotly.react(
+'winChart',
+[{
+x:[season],
+y:[selected.winPct],
+type:'bar',
+marker:{
+color:'#5E86C5'
+}
+}],
+chartTheme(`Win % - ${season}`)
+);
+
+});
 
 </script>
 
