@@ -26,10 +26,45 @@
 }
 
 body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Inter',sans-serif;
+}
+
+.dashboard{
+    width:min(1400px,95%);
+    margin:auto;
+    padding:20px;
+}
+
+.kpi-row{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(140px,1fr));
+    gap:12px;
+}
+
+.nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.chart-container{
+    width:100%;
+    height:min(60vh,550px);
+}
+
+.hero-logo{
+    width:clamp(120px,15vw,220px);
+}
+
+body{
     font-family:'Inter',sans-serif;
     background:linear-gradient(180deg,var(--dark),var(--navy));
     color:white;
-    height:100vh;
+    min-height:100vh;
     overflow:hidden;
 }
 
@@ -255,17 +290,40 @@ b:50
 
 function showView(view){
 
-if(view === 'team'){
+if(view === 'franchise'){
 
 Plotly.newPlot(
 'mainChart',
 [{
-x:['2016-17','2017-18','2018-19','2023-24'],
-y:[94,117,100,99],
+    y:[
+        '2017-18',
+        '2018-19',
+        '2023-24',
+        '2016-17'
+],
+x:[
+117,
+100,
+99,
+94
+],
 type:'bar',
-marker:{color:'#FFB81C'}
+orientation:'h',
+
+marker:{
+    color:'#FFB81C'
+},
+
+text:[
+117,
+100,
+99,
+94
+],
+
+textposition:'outside'
 }],
-chartTheme('Team Performance by Season')
+chartTheme('Franchise Performance')
 );
 
 document.getElementById('insightCard').innerHTML =
@@ -275,16 +333,45 @@ document.getElementById('insightCard').innerHTML =
 
 if(view === 'players'){
 
+playerStats.sort(
+(a,b) => b.points - a.points
+);
+
 Plotly.newPlot(
 'mainChart',
-[{
-x:['Forsberg','Stamkos','Josi',"O'Reilly"],
-y:[29,27,26,25],
-type:'bar',
-marker:{color:'#FFB81C'}
-}],
-chartTheme('Current Scoring Leaders')
+[
+{
+    name:'Goals',
+    y:playerStats.map(p => p.player),
+    x:playerStats.map(p => p.goals),
+    type:'bar',
+    orientation:'h',
+    marker:{color:'#FFB81C'}
+},
+{
+    name:'Assists',
+    y:playerStats.map(p => p.player),
+    x:playerStats.map(p => p.assists),
+    type:'bar',
+    orientation:'h',
+    marker:{color:'#5E86C5'}
+}
+],
+{
+    title:'Current Top Scorers',
+    barmode:'stack',
+    paper_bgcolor:'rgba(0,0,0,0)',
+    plot_bgcolor:'rgba(0,0,0,0)',
+    font:{color:'white'},
+    margin:{
+        l:150,
+        r:50,
+        t:60,
+        b:60
+    }
+}
 );
+
 
 document.getElementById('insightCard').innerHTML =
 '<h3>Player Leaders</h3><p>Current production is led by Filip Forsberg, Steven Stamkos, Roman Josi, and Ryan O\'Reilly.</p>';
