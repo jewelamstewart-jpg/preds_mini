@@ -8,7 +8,9 @@
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
 
 <style>
 
@@ -184,7 +186,7 @@ body{
 <header class="hero">
 
 <img
-src="./nashville-predators-4-logo-png-transparent.png"
+src="./images/nashville-predators-4-logo-png-transparent"
 alt="Nashville Predators Logo"
 class="hero-logo">
 
@@ -227,8 +229,8 @@ Franchise Performance • Fan Engagement • Digital Reach
 
 <div class="nav">
 
-<button onclick="showView('team')">
-Team Stats
+<button onclick="showView('franchise')">
+Franchise
 </button>
 
 <button onclick="showView('players')">
@@ -239,8 +241,8 @@ Player Stats
 Attendance
 </button>
 
-<button onclick="showView('social')">
-Social Media
+<button onclick="showView('digital')">
+Digital
 </button>
 
 </div>
@@ -357,6 +359,33 @@ Plotly.newPlot(
     marker:{color:'#5E86C5'}
 }
 ],
+    const playerStats = [
+{
+player:"Filip Forsberg",
+goals:11,
+assists:18,
+points:29
+},
+{
+player:"Steven Stamkos",
+goals:14,
+assists:13,
+points:27
+},
+{
+player:"Roman Josi",
+goals:3,
+assists:23,
+points:26
+},
+{
+player:"Ryan O'Reilly",
+goals:9,
+assists:16,
+points:25
+}
+];
+chartTheme('Player Performance')
 {
     title:'Current Top Scorers',
     barmode:'stack',
@@ -442,7 +471,7 @@ document.getElementById('insightCard').innerHTML =
 
 }
 
-showView('team');
+showView('franchise');
 
 </script>
 
